@@ -3,8 +3,7 @@
 (function () {
     'use strict';
     var html = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
-    var base = new URL('../', document.currentScript.src), home = new URL(html.lang === 'de' ? 'de/' : './', base);
-    var LIMIT = 5 * 60 * 1000, on = false, deck, bar, frame = 0, last = 0, painters = [], cleanup = [], power, tab = 'field';
+    var LIMIT = 5 * 60 * 1000, on = false, bar, frame = 0, last = 0, painters = [], power;
     var KANJI = { work: '業務', teaching: '教育', research: '研究', security: '保安', personal: '個人', music: '音楽', experience: '経歴', education: '学歴', writing: '著作', more: '資格' };
     var store = {
         get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
@@ -16,26 +15,6 @@
         if (inner !== undefined) { n.innerHTML = inner; }
         return n;
     }
-    function colour(name) { return getComputedStyle(html).getPropertyValue('--' + name).trim(); }
-    function listen(target, type, fn) { target.addEventListener(type, fn); cleanup.push(function () { target.removeEventListener(type, fn); }); }
-    function panel(cls, title, kanji, body) {
-        return '<section class="ev-panel ' + cls + '"><h3>' + title + '<span lang="ja">' + kanji + '</span></h3>' + body + '</section>';
-    }
-
-    /* Seven-segment digits */
-    var SEG = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
-    var PATH = { a: 'M5 2h22l-4 5H9z', b: 'M29 4v23l-5-4V9z', c: 'M29 31v23l-5-5V35z', d: 'M5 56h22l-4-5H9z', e: 'M3 31v23l5-5V35z', f: 'M3 4v23l5-4V9z', g: 'M6 29l4-3h12l4 3-4 3H10z' };
-    function digit() {
-        return '<svg viewBox="0 0 32 58">' + Object.keys(PATH).map(function (s) { return '<path data-s="' + s + '" d="' + PATH[s] + '"/>'; }).join('') + '</svg>';
-    }
-    function showDigits(root, text) {
-        root.querySelectorAll('svg').forEach(function (svg, i) {
-            if (svg.dataset.n === text[i]) { return; }
-            svg.dataset.n = text[i];
-            svg.querySelectorAll('path').forEach(function (p) { p.classList.toggle('lit', SEG[+text[i]].indexOf(p.dataset.s) >= 0); });
-        });
-    }
-
     /* Full-screen alarm: a honeycomb of warning tiles */
     function emergency(kanji, tile, then) {
         var layer = el('div', 'ev-alarm'), tiles = '';
@@ -58,86 +37,6 @@
         t.setAttribute('role', 'status');
         document.body.append(t);
         setTimeout(function () { t.remove(); }, 3200);
-    }
-
-    /* Everything on the instruments is read from the site itself. */
-    function page(name) {
-        return fetch(new URL(name, home)).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
-    }
-    function readSite() {
-        return Promise.all([page('./'), page('cv.html'), page('theses.html')]).then(function (d) {
-            var stations = Array.from(d[1].querySelectorAll('.branch')).map(function (b) {
-                var y = b.dataset.years.match(/\d{4}/g).map(Number);
-                return { name: b.dataset.org, from: y[0], to: b.classList.contains('on') ? 2026 : y[y.length - 1], live: b.classList.contains('on'), job: b.getAttribute('href').indexOf('#exp') === 0, href: new URL('cv.html' + b.getAttribute('href'), home).href };
-            });
-            return {
-                stations: stations,
-                words: Array.from(d[0].querySelectorAll('main section')).map(function (s) {
-                    return { name: s.querySelector('h2').textContent, id: s.id, n: s.querySelector('.text').textContent.trim().split(/\s+/).length };
-                }),
-                theses: d[2].querySelectorAll('.row').length,
-                cves: d[1].querySelectorAll('#security .row').length
-            };
-        });
-    }
-
-    function buildDeck(data) {
-        var live = data.stations.filter(function (s) { return s.live; }), top = Math.max.apply(null, data.words.map(function (w) { return w.n; }));
-        var years = []; for (var y = 2017; y <= 2026; y++) { years.push(y); }
-        function active(year, job) { return data.stations.filter(function (s) { return s.job === job && s.from <= year && s.to >= year; }).length; }
-        function tile(k, kanji, v, tone, note) { return '<div class="ev-tile ' + tone + '"><h3>' + k + '<span lang="ja">' + kanji + '</span></h3><p>' + v + '</p><small>' + note + '</small></div>'; }
-        function core(n, id, name) {
-            return '<a class="ev-core ev-core-' + n + '" href="' + home.href + '#' + id + '"><b>' + name + '&middot;' + n + '</b><i lang="ja">可決</i></a>';
-        }
-        var names = {}; data.words.forEach(function (w) { names[w.id] = w.name; });
-        function area(job) {
-            var pts = years.map(function (yr, i) { return (i * 44) + ',' + (110 - active(yr, job) * 22); });
-            return '<polygon class="' + (job ? 'a' : 'b') + '" points="0,110 ' + pts.join(' ') + ' 396,110"/><polyline class="' + (job ? 'a' : 'b') + '" points="' + pts.join(' ') + '"/>';
-        }
-        deck = el('div', 'ev-deck');
-        deck.innerHTML =
-            '<section class="ev-panel ev-clock"><h3>Active time remaining<span lang="ja">活動限界まで</span></h3><div class="ev-clock-body"><div class="ev-digits" aria-hidden="true">' + digit() + '<u></u>' + digit() + digit() + '<u></u>' + digit() + digit() + '</div>' +
-            '<div class="ev-power" role="group" aria-label="Power supply"><button type="button" data-power="int"><b lang="ja">内部</b>Internal</button><button type="button" data-power="ext"><b lang="ja">外部</b>External</button></div></div>' +
-            '<ol class="ev-gear" aria-hidden="true"><li>Stop</li><li>Slow</li><li>Normal</li><li>Racing</li><li>Danger</li></ol></section>' +
-            panel('ev-triad', 'Triad', '三層決議', '<div class="ev-cores"><s></s><s></s>' + core(1, 'work', names.work) + core(2, 'teaching', names.teaching) + core(3, 'research', names.research) + '<em lang="ja">決議</em></div>') +
-            tile('Stations', '系統', data.stations.length, 'ok', live.length + ' active') +
-            tile('Advised theses', '論文', data.theses, 'warn', '2026') +
-            tile('CVE', '脆弱性', data.cves, 'bad', '2026') +
-            tile('Scroll', '深度', '<output class="ev-depth">0</output><sub>%</sub>', 'cool', '<span class="ev-meter"><i></i></span>') +
-            '<section class="ev-panel ev-monitor"><div class="ev-tabs" role="tablist" aria-label="Monitor">' +
-            [['field', 'Field', '絶対領域'], ['terrain', 'Terrain', '地形図'], ['scope', 'Scope', '基準波形'], ['phase', 'Phase', '位相収束'], ['offset', 'Offset', '偏差履歴']].map(function (t) {
-                return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '<span lang="ja">' + t[2] + '</span></button>';
-            }).join('') + '</div><canvas class="ev-canvas" role="img" aria-label="Animation"></canvas></section>' +
-            panel('ev-levels', 'Words per section', '水位柱', '<div class="ev-bars">' + data.words.map(function (w) {
-                var lit = Math.max(1, Math.round(w.n / top * 12)), segs = '';
-                for (var i = 12; i > 0; i--) { segs += '<i class="' + (i <= lit ? 'lit' : '') + '"></i>'; }
-                return '<a href="' + home.href + '#' + w.id + '" class="' + (w.n < top * 0.3 ? 'low' : '') + '"><span>' + segs + '</span>' + w.name + '<small>' + w.n + '</small></a>';
-            }).join('') + '</div>') +
-            panel('ev-plugs', 'Connectors', '神経接続', '<div class="ev-chevrons">' + data.stations.slice().sort(function (a, b) { return a.from - b.from; }).map(function (s) {
-                return '<a href="' + s.href + '" class="' + (s.live ? 'live' : '') + '"><i></i><span>' + s.name + '</span><small>' + s.from + '</small></a>';
-            }).join('') + '</div>') +
-            panel('ev-chart', 'Parallel stations', '同時稼働', '<svg viewBox="-14 0 436 134" role="img" aria-label="Jobs and programmes per year">' +
-                [1, 2, 3, 4].map(function (n) { return '<path class="grid" d="M0 ' + (110 - n * 22) + 'H396"/><text x="-12" y="' + (113 - n * 22) + '">' + n + '</text>'; }).join('') + area(false) + area(true) +
-                years.map(function (yr, i) { return i % 3 ? '' : '<text x="' + (i * 44) + '" y="128">' + yr + '</text>'; }).join('') + '</svg><p class="ev-legend"><span class="a">' + (html.lang === 'de' ? 'Beruf' : 'Jobs') + '</span><span class="b">' + (html.lang === 'de' ? 'Studium' : 'Programmes') + '</span></p>');
-        document.querySelector('#main').before(deck);
-
-        deck.addEventListener('click', function (e) {
-            var p = e.target.closest('[data-power]'), t = e.target.closest('[data-tab]');
-            if (p) { setPower(p.dataset.power === 'ext'); }
-            if (t) {
-                tab = t.dataset.tab;
-                deck.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b === t); });
-                if (still.matches) { paint(performance.now()); }
-            }
-        });
-        setPower(power.ext, true);
-        monitor(deck.querySelector('.ev-canvas'));
-        depth(); listen(window, 'scroll', depth);
-    }
-    function depth() {
-        var max = html.scrollHeight - innerHeight, v = max > 0 ? Math.round(scrollY / max * 100) : 0;
-        deck.querySelector('.ev-depth').textContent = v;
-        deck.querySelector('.ev-meter i').style.width = v + '%';
     }
 
     function buildBar() {
@@ -346,119 +245,14 @@
 
     /* Five minutes on the internal battery, as it should be. */
     function left() { return power.ext ? power.left : Math.max(0, power.end - Date.now()); }
-    function setPower(ext, quiet) {
-        if (ext !== power.ext) {
-            if (ext) { power.left = left(); } else { power.end = Date.now() + power.left; }
-            power.ext = ext;
-            store.set('eva', JSON.stringify(power));
-        }
-        deck.querySelectorAll('[data-power]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.power === 'ext') === ext); });
-        if (!quiet) { toast(ext ? 'External power' : 'Internal power', ext ? '外部電源' : '内部電源'); }
-    }
     function clock() {
         if (!on) { return; }
-        var ms = left(), s = Math.floor(ms / 1000), cs = Math.floor(ms / 10) % 100, pad = function (n) { return String(n).padStart(2, '0'); };
+        var ms = left(), s = Math.floor(ms / 1000), pad = function (n) { return String(n).padStart(2, '0'); };
         bar.querySelector('.ev-mini').textContent = Math.floor(s / 60) + ':' + pad(s % 60);
-        if (deck) {
-            showDigits(deck, Math.floor(s / 60) + pad(s % 60) + pad(still.matches ? 0 : cs));
-            var gear = power.ext ? 0 : ms < 60000 ? 4 : ms < 150000 ? 3 : ms < 270000 ? 2 : 1;
-            deck.querySelectorAll('.ev-gear li').forEach(function (li, i) { li.className = i === gear ? 'lit' : ''; });
-        }
         if (ms <= 0) { shutdown(); return; }
         setTimeout(clock, still.matches ? 1000 : 50);
     }
 
-    /* Monitor canvas with five instruments */
-    function monitor(canvas) {
-        var ctx = canvas.getContext('2d'), w = 0, h = 0, mouse = { x: -1, y: -1 }, visible = true;
-        var size = new ResizeObserver(function () {
-            var r = devicePixelRatio || 1; w = canvas.clientWidth; h = canvas.clientHeight;
-            canvas.width = w * r; canvas.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
-            if (still.matches) { paint(performance.now()); }
-        });
-        size.observe(canvas);
-        var seen = new IntersectionObserver(function (e) { visible = e[0].isIntersecting; });
-        seen.observe(canvas);
-        cleanup.push(function () { size.disconnect(); seen.disconnect(); });
-        canvas.addEventListener('pointermove', function (e) { mouse.x = e.offsetX; mouse.y = e.offsetY; });
-        canvas.addEventListener('pointerleave', function () { mouse.x = -1; });
-        var drift = function (i, t) { return Math.sin(t * (0.21 + i * 0.05) + i * 1.9) * (14 + i * 7); };
-        var draw = {
-            field: function (t, c) {
-                var r = 17, dx = r * Math.sqrt(3), cx = mouse.x < 0 ? w * (0.5 + 0.28 * Math.sin(t * 0.5)) : mouse.x, cy = mouse.x < 0 ? h * (0.5 + 0.2 * Math.cos(t * 0.7)) : mouse.y;
-                for (var row = 0, y = 0; y < h + r; row++, y += r * 1.5) {
-                    for (var x = (row % 2) * dx / 2; x < w + dx; x += dx) {
-                        var d = Math.hypot(x - cx, y - cy), ring = Math.max(0, 1 - Math.abs(d - (t * 90) % 420) / 34) * Math.max(0, 1 - d / 440), core = Math.max(0, 1 - d / 62);
-                        ctx.beginPath();
-                        for (var k = 0; k < 6; k++) { var a = Math.PI / 6 + k * Math.PI / 3; ctx.lineTo(x + (r - 1.5) * Math.cos(a), y + (r - 1.5) * Math.sin(a)); }
-                        ctx.closePath();
-                        ctx.globalAlpha = 0.22 + ring * 0.7; ctx.strokeStyle = ring > 0.05 ? c.accent : c.ok; ctx.stroke();
-                        if (core > 0 || ring > 0.3) { ctx.globalAlpha = core * 0.9 + ring * 0.25; ctx.fillStyle = core > 0 ? c.bad : c.accent; ctx.fill(); }
-                    }
-                }
-            },
-            terrain: function (t, c) {
-                ctx.strokeStyle = c.ok;
-                for (var r = 0; r < 46; r++) {
-                    var z = r / 46, scale = 0.45 + z * 1.05, y0 = h * 0.3 + z * z * h * 0.78;
-                    ctx.beginPath();
-                    for (var i = 0; i <= 90; i++) {
-                        var u = i / 90 - 0.5, wx = u * 9, wz = z * 7 - t * 0.25;
-                        var e = Math.sin(wx * 1.3 + Math.sin(wz)) * Math.cos(wz * 1.5) + 0.5 * Math.sin(wx * 2.9 + wz * 2.3) + 0.25 * Math.sin(wx * 6.1 - wz * 3.7);
-                        ctx.lineTo(w / 2 + u * w * scale * 1.5, y0 - e * 26 * scale);
-                    }
-                    ctx.lineTo(w * 2, h * 2); ctx.lineTo(-w, h * 2); ctx.closePath();
-                    ctx.globalAlpha = 1; ctx.fillStyle = c.page; ctx.fill();
-                    ctx.globalAlpha = 0.25 + z * 0.75; ctx.stroke();
-                }
-            },
-            scope: function (t, c) {
-                grid(c);
-                [[c.text, 0, 2.4], [c.accent, drift(0, t) / 40, 1.3], [c.warn, drift(1, t) / 40, 1.3], [c.bad, drift(3, t) / 26, 1.3]].reverse().forEach(function (s) {
-                    ctx.strokeStyle = s[0]; ctx.lineWidth = s[2]; ctx.beginPath();
-                    for (var x = 0; x <= w; x += 3) { ctx.lineTo(x, h / 2 - h * 0.36 * Math.sin(x / w * 25 + s[1])); }
-                    ctx.stroke();
-                });
-            },
-            phase: function (t, c) {
-                var base = h - 34, X = function (d) { return w / 2 + d / 90 * (w / 2 - 24); };
-                ctx.globalAlpha = 0.15; ctx.fillStyle = c.ok; ctx.fillRect(X(-30), base - 14, X(30) - X(-30), 14); ctx.globalAlpha = 1;
-                ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(-90), base); ctx.lineTo(X(90), base); ctx.stroke();
-                ctx.textAlign = 'center'; ctx.fillStyle = c.muted;
-                for (var d = -90; d <= 90; d += 30) { ctx.fillRect(X(d), base, 2, 6); ctx.fillText((d > 0 ? '+' : '') + d, X(d), base + 22); }
-                ctx.textAlign = 'left';
-                for (var i = 0; i < 6; i++) {
-                    var v = drift(i, t), y = 24 + i * (base - 90) / 5, col = Math.abs(v) > 30 ? c.bad : i % 2 ? c.warn : c.accent;
-                    ctx.strokeStyle = ctx.fillStyle = col; ctx.fillText('LINK 0' + (i + 1), 14, y + 4);
-                    ctx.beginPath(); ctx.moveTo(74, y); ctx.lineTo(w * 0.3, y); ctx.lineTo(X(v), base); ctx.stroke(); ctx.fillRect(X(v) - 5, base - 5, 10, 10);
-                }
-            },
-            offset: function (t, c) {
-                var gap = (h - 20) / 6;
-                for (var i = 0; i < 6; i++) {
-                    var y = 10 + gap * i, m = y + gap / 2 - 3, now = drift(i, t), out = Math.abs(now) > 30, col = out ? c.bad : i % 2 ? c.warn : c.accent;
-                    ctx.globalAlpha = 0.14; ctx.fillStyle = out ? c.bad : c.ok; ctx.fillRect(70, m - 6, w - 150, 12); ctx.globalAlpha = 1;
-                    ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.strokeRect(70, y, w - 150, gap - 7);
-                    ctx.strokeStyle = ctx.fillStyle = col; ctx.lineWidth = 1.5; ctx.beginPath();
-                    for (var x = 0; x <= w - 150; x += 4) { ctx.lineTo(70 + x, m - drift(i, t - (1 - x / (w - 150)) * 12) / 60 * (gap / 2 - 6)); }
-                    ctx.stroke(); ctx.fillText('LINK 0' + (i + 1), 10, m + 4); ctx.fillText((now > 0 ? '+' : '') + now.toFixed(1) + '°', w - 68, m + 4);
-                }
-            }
-        };
-        function grid(c) {
-            ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.beginPath();
-            for (var x = 0; x < w; x += w / 8) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
-            for (var y = 0; y < h; y += h / 4) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
-            ctx.stroke();
-        }
-        painters.push(function (ms) {
-            if (!visible || !w) { return; }
-            var c = {}; ['page', 'text', 'muted', 'accent', 'rule', 'ok', 'warn', 'bad'].forEach(function (n) { c[n] = colour(n); });
-            ctx.clearRect(0, 0, w, h); ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.font = '12px "IBM Plex Mono", monospace';
-            draw[tab](ms / 1000, c);
-            ctx.globalAlpha = 1;
-        });
-    }
     function paint(ms) { painters.forEach(function (p) { p(ms); }); }
     function loop(ms) {
         if (!on) { return; }
@@ -478,23 +272,14 @@
             clock();
             dispatchEvent(new Event('themechange'));
             frame = requestAnimationFrame(loop);
-            /* The instrument data is remembered, so a page change can draw at once. */
-            var key = 'eva-data-' + html.lang, known = null;
-            try { known = JSON.parse(store.get(key)); } catch (e) { /* read again */ }
-            if (known) { buildDeck(known); return; }
-            readSite().then(function (data) {
-                store.set(key, JSON.stringify(data));
-                if (on && !deck) { buildDeck(data); }
-            }).catch(function (error) { console.error(error); toast('Telemetry not available', '通信途絶'); });
         } finally { html.classList.add('ev-ready'); }
     }
     function stop() {
         on = false;
         cancelAnimationFrame(frame);
-        cleanup.splice(0).forEach(function (f) { f(); });
         painters = [];
-        document.querySelectorAll('.ev-hud, .ev-cam, .ev-deck, .ev-kanji, .ev-toast').forEach(function (n) { n.remove(); });
-        deck = bar = null;
+        document.querySelectorAll('.ev-hud, .ev-cam, .ev-kanji, .ev-toast').forEach(function (n) { n.remove(); });
+        bar = null;
         html.classList.remove('eva', 'ev-ready');
         store.set('eva', null);
         dispatchEvent(new Event('themechange'));
