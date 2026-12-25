@@ -3,343 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dionis Ramadani | Software engineer and lecturer, Vienna</title>
-    <meta name="description" content="CV of Dionis Ramadani, software engineer and lecturer in Vienna and doctoral student in legal informatics at the University of Zurich.">
+    <title>Dionis Ramadani | Personal homepage</title>
+    <meta name="description" content="Dionis Ramadani, software engineer and lecturer in Vienna, PhD student at the University of Zurich.">
     <link rel="canonical" href="https://dramadani.com/">
-    <link rel="alternate" hreflang="en" href="https://dramadani.com/">
-    <link rel="alternate" hreflang="de" href="https://dramadani.com/de/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:locale:alternate" content="de_AT">
-    <meta property="og:site_name" content="dramadani.com">
-    <meta property="og:title" content="Dionis Ramadani">
-    <meta property="og:description" content="Software engineer and lecturer in Vienna. Doctoral student in legal informatics at the University of Zurich.">
+    <meta property="og:title" content="Dionis Ramadani | Personal homepage">
+    <meta property="og:description" content="Dionis Ramadani, software engineer and lecturer in Vienna, PhD student at the University of Zurich.">
     <meta property="og:url" content="https://dramadani.com/">
     <meta property="og:image" content="https://dramadani.com/index_files/Img_RAMA.png">
     <meta property="og:image:alt" content="Portrait of Dionis Ramadani">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/x-icon" href="index_files/sleepy-kitty.ico">
     <link href="index_files/style.css" rel="stylesheet">
+    <script>
+        /* EVA mode, if it is running, has to be on before the first paint. */
+        (function () {
+            try {
+                var power = JSON.parse(sessionStorage.getItem('eva'));
+                if (power && (power.ext || power.end > Date.now())) {
+                    document.documentElement.className = 'eva';
+                    document.write('<link rel="stylesheet" media="screen" href="index_files/eva.css">');
+                }
+            } catch (e) { /* storage blocked */ }
+        })();
+    </script>
+    <script src="index_files/site.js" defer></script>
 </head>
 <body>
-
 <a class="skip-link" href="#main">Skip to content</a>
-
 <div class="page">
 
-    <header class="site-header">
-        <nav class="top-rail" aria-label="Language">
-            <span class="rail-mark" aria-hidden="true"></span>
-            <span class="rail-title">dramadani.com</span>
-            <a class="rail-location lang-switch" href="de/" hreflang="de" lang="de">Deutsch</a>
-        </nav>
+<nav class="rail" aria-label="Site">
+    <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="cv.html">CV</a></li><li><a href="theses.html">Theses</a></li></ul>
+</nav>
 
-        <div class="identity">
-            <img class="portrait" src="index_files/Dionis_Ramadani_Photo_Green_Bg.webp" width="520" height="650" alt="Portrait of Dionis Ramadani">
-            <div class="identity-text">
-                <h1>Dionis Ramadani</h1>
-                <p class="credentials">Ing. Dionis Ramadani, BSc MSc LL.M.</p>
-                <ul class="contact-list">
-                    <li>Vienna, Austria</li>
-                    <li><a href="mailto:d.ramadani@ieee.org">d.ramadani@ieee.org</a></li>
-                    <li><a href="https://www.linkedin.com/in/dionis-ramadani" target="_blank" rel="noopener">LinkedIn</a></li>
-                </ul>
-            </div>
-        </div>
+<header class="hero">
+    <div>
+        <h1>Dionis Ramadani</h1>
+        <p class="intro">Software engineer, lecturer, and PhD student at the University of Zurich</p>
+        <ul class="contact">
+            <li><a href="mailto:d.ramadani@ieee.org">d.ramadani@ieee.org</a></li>
+            <li><a href="https://www.linkedin.com/in/dionis-ramadani" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+    </div>
+    <div class="portrait"><img src="index_files/Dionis_Ramadani_Photo_Green_Bg.webp" width="520" height="650" alt="Portrait of Dionis Ramadani"></div>
+</header>
 
-        <nav class="site-nav" aria-label="Sections">
-            <ul>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#short-cv">Short CV</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#personal">Personal</a></li>
-            </ul>
-        </nav>
-    </header>
+<canvas class="wave" aria-hidden="true"></canvas>
 
-    <main id="main">
+<main id="main">
 
-        <section id="experience" class="section" aria-labelledby="experience-heading">
-            <div class="section-label">
-                <span class="section-index" aria-hidden="true">01</span>
-                <h2 id="experience-heading">Experience</h2>
-            </div>
-            <div class="section-body">
-                <ul class="entry-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span>March 2026 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Co-founder &amp; Managing Director</h3>
-                            <p class="entry-org"><a href="https://euastra.at" target="_blank" rel="noopener">EUASTRA GmbH</a></p>
-                            <p>Enterprise software for organisations that want to keep their infrastructure under their own control: Boss4J (JBoss and WildFly orchestration), AstraMap (real-time IT infrastructure visualisation and documentation), and Proxima (Apache and Nginx lifecycle management).</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>May 2025 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Software Engineer (contract)</h3>
-                            <p class="entry-org">Eviden, Public Sector Insurance</p>
-                            <p>Public sector insurance and Austria's Electronic Legal Transaction System (ERV / <span lang="de">Verfahrensautomation Justiz</span>, VJ).</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>September 2025 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Lecturer and Advisor</h3>
-                            <p class="entry-org">FH Technikum Wien, competence area Software Engineering and Architecture</p>
-                            <p>Teaching Award 2026 for Big Data.</p>
-                            <p>Upcoming course, beginning in summer term 2027 (3 ECTS): Artificial Intelligence: <span lang="de">Theoretische Grundlagen moderner KI-Systeme</span></p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>September 2025 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Professor (&sect;&nbsp;43 VBG)</h3>
-                            <p class="entry-org">TGM</p>
-                            <p>Software Engineering, Project Management, and Cloud Computing.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>January 2024 &ndash; April 2025</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Digitalization Advisor, Finance</h3>
-                            <p class="entry-org">City of Vienna (MA 5)</p>
-                            <p>Led digitalization efforts in the Strategy Unit as advisor to the Financial Director and project manager for two key strategic projects.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2023</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Software Engineer, Artificial Intelligence and Cognitive Solutions</h3>
-                            <p class="entry-org">IBM</p>
-                            <p>AI solutions for enterprise customers in the steel manufacturing industry.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>October 2021 &ndash; August 2022</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Software Engineer, Structured Products: Origination and Trading</h3>
-                            <p class="entry-org">Raiffeisen Bank International (formerly Raiffeisen Centrobank)</p>
-                            <p>Tools for structuring and trading in the certificates team.</p>
-                        </div>
-                    </li>
-                </ul>
+<section id="work" class="block" aria-labelledby="work-h">
+    <h2 id="work-h">Work</h2>
+    <div class="text">
+        <p>In March 2026, together with two good friends, I founded <a href="https://euastra.at" target="_blank" rel="noopener">EUASTRA GmbH</a> in Vienna. We provide services in software engineering and DevOps for high-profile projects such as the digital euro (OeNB), and serve as a trusted business partner to a Fortune 500 Europe company.</p>
+        <p>Since May 2025, I've been working as an independent contractor for a public sector insurer, integrating Austria's Electronic Legal Transaction System.</p>
+        <p>In 2024, I joined the City of Vienna's Finance Department (MA 5), leading its digitalization efforts as advisor at the Financial Director's Office Strategy Unit. In early 2023, I joined IBM as a Software Engineer, developing AI solutions for enterprise customers in the steel manufacturing industry. I started out as a quantitative developer and full-stack software engineer in the Certificates &amp; Equity Trading team at Raiffeisen Bank International.</p>
+    </div>
+</section>
 
-                <h3 class="group-title">Security disclosures</h3>
-                <ul class="entry-list disclosure-list">
-                    <li class="entry">
-                        <p class="entry-meta"><a href="https://github.com/caddyserver/caddy/security/advisories/GHSA-8qx7-j2v2-x6q5" target="_blank" rel="noopener">CVE-2026-55458</a></p>
-                        <p class="entry-body">Caddy reverse proxy: hop-by-hop header leakage.</p>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><a href="https://access.redhat.com/security/cve/cve-2026-16743" target="_blank" rel="noopener">CVE-2026-16743</a></p>
-                        <p class="entry-body">accountsservice: local arbitrary file read in the systemd-homed SetIconFile path. Reported with Thurein Oo.</p>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>CVE-2026-94435</span> <span class="status">To be published</span></p>
-                        <p class="entry-body">JBoss/Undertow.</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
+<section id="teaching" class="block" aria-labelledby="teaching-h">
+    <h2 id="teaching-h">Teaching</h2>
+    <div class="text">
+        <p>In 2025, I started my roles as lecturer at the University of Applied Sciences Technikum Vienna and as professor at TGM, teaching Software Engineering, Project Management, Big Data, Cloud Computing, and the Theoretical Foundations of Modern AI Systems. In 2026, I was awarded the Teaching Award by the University of Applied Sciences Technikum Vienna for my lecture on Big Data. I also have the privilege of advising several <a href="theses.html">Master's, Diploma, and Bachelor theses</a></p>
+    </div>
+</section>
 
-        <section id="short-cv" class="section" aria-labelledby="short-cv-heading">
-            <div class="section-label">
-                <span class="section-index" aria-hidden="true">02</span>
-                <h2 id="short-cv-heading">Short CV</h2>
-            </div>
-            <div class="section-body prose">
-                <p>In 2021, I completed my diploma in Computer Science and Software Engineering at HTL Donaustadt with highest distinction. I then joined the certificates team at Raiffeisen Bank International (formerly Raiffeisen Centrobank), developing tools for Structuring &amp; Trading while studying Business Informatics at UAS Technikum Vienna. During this time, I participated in a study abroad programme at Iowa State University, where I was placed on the 2022 Dean's List.</p>
-                <p>In early 2023, I joined IBM as a Software Engineer, developing AI solutions for enterprise customers in the steel manufacturing industry. That same year, I enrolled in the Master's programmes for Software Engineering at UAS Technikum and Computer Science at <span lang="it">Università degli Studi Guglielmo Marconi</span>.</p>
-                <p>In 2024, I joined the City of Vienna's Magistrate's Finance Department (MA 5), leading its digitalization efforts in the Strategy Unit as advisor to the Financial Director and project manager for two key strategic projects. During this time, I also enrolled in the Master's programme for Information and Media Law at the University of Vienna's Faculty of Law (Juridicum).</p>
-                <p>Since May 2025, I've been working as an independent contractor on public sector insurance and Austria's Electronic Legal Transaction System (ERV / <span lang="de">Verfahrensautomation Justiz</span>). In the same year, I started my roles as lecturer at UAS Technikum Vienna and as professor at TGM, teaching Software Engineering, Project Management, Big Data, and Cloud Computing.</p>
-                <p>In March 2026, together with two good friends, I founded <a href="https://euastra.at" target="_blank" rel="noopener">EUASTRA GmbH</a> in Vienna. We develop enterprise software for organisations that want to keep their infrastructure under their own control. Our current products are Boss4J, an orchestration suite for JBoss and WildFly application servers; AstraMap, for real-time IT infrastructure visualisation and documentation (e.g. for documentation obligations under NIS2); and Proxima, for Apache and Nginx lifecycle management.</p>
-            </div>
-        </section>
+<section id="research" class="block" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <div class="text">
+        <p>I am a doctoral student at the University of Zurich, Center for Legal Data Science. My research focus is legal informatics, Swiss and Austrian law. My supervisors are <span lang="de">Prof. Dr. Tilmann Altwicker</span> (first) and <span lang="de">ao. Univ.-Prof. i.R. Mag. Dr. Dr. Erich Schweighofer</span> (second).</p>
+        <p>At TELFOR 2026, I got to present our conference paper "Federated Telecom LLM Fine-Tuning under GDPR", written together with my dear colleague Josephine Pfeiffer from Red Hat. The paper will be available through the conference proceedings published by IEEE. In February 2027, I will present my paper "Temporal Validity as a Guardrail for Legal AI Agents: A Date-Indexed Retrieval Interface for Austrian and Swiss Federal Law" at IRIS 2027.</p>
+        <p>Josephine and I also turned my Master's thesis at the University of Vienna's Faculty of Law (Juridicum) into a book, with her thankfully writing about the role of open-source software in blockchain infrastructure. "Public Money, Public Blockchain: <span lang="de">Open Government Data und die Austrian Public Service Blockchain</span>" will be published by danzig &amp; unfried in 2027.</p>
+    </div>
+</section>
 
-        <section id="research" class="section" aria-labelledby="research-heading">
-            <div class="section-label">
-                <span class="section-index" aria-hidden="true">03</span>
-                <h2 id="research-heading">Research on the side</h2>
-            </div>
-            <div class="section-body">
-                <div class="research-summary">
-                    <p>Dr. iur. programme at the University of Zurich, Center for Legal Data Science, since 2026. Research focus: legal informatics, Swiss and Austrian law.</p>
-                    <p>First supervisor: <span lang="de">Prof. Dr. Tilmann Altwicker</span></p>
-                    <p>Second supervisor: <span lang="de">ao. Univ.-Prof. i.R. Mag. Dr. Dr. Erich Schweighofer</span></p>
-                </div>
+<section id="security" class="block" aria-labelledby="security-h">
+    <h2 id="security-h">Security</h2>
+    <div class="text">
+        <p>I also do security research, occasionally reporting vulnerabilities in open-source infrastructure through coordinated disclosure.</p>
+        <ul class="items">
+            <li><a href="https://github.com/caddyserver/caddy/security/advisories/GHSA-8qx7-j2v2-x6q5" target="_blank" rel="noopener">CVE-2026-55458</a><span class="note">Caddy, <a href="https://access.redhat.com/security/cve/cve-2026-55458" target="_blank" rel="noopener">CVSS 3.7</a></span></li>
+            <li><a href="https://access.redhat.com/security/cve/cve-2026-16743" target="_blank" rel="noopener">CVE-2026-16743</a><span class="note">accountsservice, <a href="https://access.redhat.com/security/cve/cve-2026-16743" target="_blank" rel="noopener">CVSS 5.5</a></span></li>
+            <li>CVE-2026-94435<span class="note">to be published</span></li>
+        </ul>
+    </div>
+</section>
 
-                <h3 class="group-title">Book</h3>
-                <ul class="entry-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span class="status">In production</span> <span>2027</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">Public Money, Public Blockchain: <span lang="de">Open Government Data und die Austrian Public Service Blockchain</span></h4>
-                            <p>Dionis Ramadani and Josephine Pfeiffer</p>
-                            <p class="entry-detail">danzig &amp; unfried, <span lang="de">Informations- und Medienrecht, Band 14</span>. <span class="isbn">ISBN 978-3-99072-013-4</span></p>
-                        </div>
-                    </li>
-                </ul>
+<section id="personal" class="block" aria-labelledby="personal-h">
+    <h2 id="personal-h">Personal</h2>
+    <div class="text">
+        <p>Outside work, I enjoy developing side-projects in areas like AI and Algorithmic Trading. I engage in volunteer work around topics I care about, regularly representing my university at Austria's largest annual education fair (BeSt Vienna). I am a member of the IEEE, IT-LAW.AT, and the Foreign Policy and United Nations Association of Austria.</p>
+        <p>I served as 1st Deputy National and EU Returning Officer for the 2024 election year. Within ICANN, I am the secondary contact for the At-Large Structure of the Vienna Centre for Legal Informatics (WZRI). I was also very happy to serve as an appointed member of the Federal Austrian National Union of Students' Special Projects (ÖH SoPro) committee for the 2025/26 period.</p>
+    </div>
+</section>
 
-                <h3 class="group-title">Published theses</h3>
-                <ol class="publication-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span>March 2026</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">The Austrian Public Service Blockchain in Connection with Open Government Data</h4>
-                            <p>Master's thesis, University of Vienna. Analyses the APSB system as a basis for authenticity proofs of public sector data, focusing on OGD and the Austrian Freedom of Information Act.</p>
-                            <p class="entry-detail"><a href="https://ubdata.univie.ac.at/AC17827974" target="_blank" rel="noopener" aria-label="Permalink: The Austrian Public Service Blockchain in Connection with Open Government Data">Permalink</a> <span class="urn">urn:nbn:at:at-ubw:1-25717.01501.984269-8</span></p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>June 2025</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">Developing a Liquidity-based Trading Algorithm for Cryptocurrency Future Contracts</h4>
-                            <p>Master's thesis, FH Technikum Wien. On designing and implementing trading algorithms for derivatives exchanges, and minimizing risks via software engineering, backtesting, and liquidity optimization.</p>
-                            <p class="entry-detail"><a href="https://permalink.obvsg.at/ftw/AC17576041" target="_blank" rel="noopener" aria-label="Permalink: Developing a Liquidity-based Trading Algorithm for Cryptocurrency Future Contracts">Permalink</a> <span class="urn">urn:nbn:at:at-ftw:1-76486</span></p>
-                        </div>
-                    </li>
-                </ol>
+<section id="music" class="block" aria-labelledby="music-h">
+    <h2 id="music-h">Music</h2>
+    <div class="text">
+        <p>A selection of music I like.</p>
+        <ul class="items music">
+            <li>ZUTOMAYO<span class="note"><a href="https://www.youtube.com/watch?v=Atvsg_zogxo" target="_blank" rel="noopener" lang="ja">お勉強しといてよ</a></span></li>
+            <li>Falco<span class="note"><a href="https://www.youtube.com/watch?v=CSdzaWAnyR8" target="_blank" rel="noopener" lang="en">Wiener Blut</a></span></li>
+            <li>Nujabes<span class="note"><a href="https://www.youtube.com/watch?v=fE3tc9-OWA0" target="_blank" rel="noopener" lang="en">battlecry</a></span></li>
+            <li>Sheena Ringo<span class="note"><a href="https://www.youtube.com/watch?v=ECxBHhMc7oI" target="_blank" rel="noopener" lang="ja">本能</a></span></li>
+            <li>Jesse Winchester<span class="note"><a href="https://www.youtube.com/watch?v=OSRSW11RR-c" target="_blank" rel="noopener" lang="en">Step by Step</a></span></li>
+            <li>Blue Scholars<span class="note"><a href="https://www.youtube.com/watch?v=BMbL2zHzIxo" target="_blank" rel="noopener" lang="en">The Ave</a></span></li>
+            <li>Gesu no Kiwami Otome<span class="note"><a href="https://www.youtube.com/watch?v=Ae6gQmhaMn4" target="_blank" rel="noopener" lang="ja">私以外私じゃないの</a></span></li>
+            <li>THEATRE BROOK<span class="note"><a href="https://www.youtube.com/watch?v=OTXYhpXezQ8" target="_blank" rel="noopener" lang="ja">裏切りの夕焼け</a></span></li>
+            <li>For Tracy Hyde<span class="note"><a href="https://www.youtube.com/watch?v=0r8v8LKFO34" target="_blank" rel="noopener" lang="ja">櫻の園</a></span></li>
+        </ul>
+    </div>
+</section>
 
-                <h3 class="group-title">Conference papers</h3>
-                <ul class="entry-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span class="status">Accepted</span> <span>IRIS 2027</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">Temporal Validity as a Guardrail for Legal AI Agents: A Date-Indexed Retrieval Interface for Austrian and Swiss Federal Law</h4>
-                            <p>Dionis Ramadani. Scheduled for 25 February 2027.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span class="status">Presented</span> <span>TELFOR 2026</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">Federated Telecom LLM Fine-Tuning under GDPR</h4>
-                            <p>With Josephine Pfeiffer. Presented at TELFOR 2026; IEEE proceedings to follow.</p>
-                        </div>
-                    </li>
-                </ul>
+</main>
 
-                <p class="section-link"><a href="theses.html">Advised theses</a></p>
-            </div>
-        </section>
-
-        <section id="education" class="section" aria-labelledby="education-heading">
-            <div class="section-label">
-                <span class="section-index" aria-hidden="true">04</span>
-                <h2 id="education-heading">Education</h2>
-            </div>
-            <div class="section-body">
-                <ul class="entry-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span>2026 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Law, doctoral programme</h3>
-                            <p class="entry-org">University of Zurich</p>
-                            <p class="entry-detail">Doctor of Law (Dr. iur.)</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2026 &ndash; present</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Secondary Education (Applied Computer Science)</h3>
-                            <p class="entry-org" lang="de">Pädagogische Hochschule Wien</p>
-                            <p class="entry-detail">Bachelor of Education (BEd)</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2024 &ndash; 2026</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Information and Media Law</h3>
-                            <p class="entry-org">University of Vienna</p>
-                            <p class="entry-detail">Master of Laws (LL.M.)</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2023 &ndash; 2025</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Computer Science</h3>
-                            <p class="entry-org" lang="it">Università degli Studi Guglielmo Marconi</p>
-                            <p class="entry-detail"><span lang="it">Master Universitario di 2° livello</span> (MU2)</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2023 &ndash; 2025</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Software Engineering</h3>
-                            <p class="entry-org">FH Technikum Wien</p>
-                            <p class="entry-detail">Master of Science in Engineering (MSc)</p>
-                            <p class="honours">Excellence Scholarship for academic year 2024/25, December 2025.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>August 2022 &ndash; January 2023</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Management Information Systems</h3>
-                            <p class="entry-org">Iowa State University</p>
-                            <p class="entry-detail">Exchange programme</p>
-                            <p class="honours">Fall 2022 Dean's List, issued January 2023.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2021 &ndash; 2023</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Business Informatics</h3>
-                            <p class="entry-org">FH Technikum Wien</p>
-                            <p class="entry-detail">Bachelor of Science in Engineering (BSc)</p>
-                            <p>Bachelor project: Implementation and Analysis of a Blockchain-based Platform for Digital Games of Chance</p>
-                            <p>Blockchain-based platform for provably fair iGaming, with a generalized payment-processing backend and a Vue frontend.</p>
-                            <p class="honours">Excellence Scholarship for academic year 2021/22, November 2022.</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>2017 &ndash; 2021</span></p>
-                        <div class="entry-body">
-                            <h3 class="entry-title">Computer Science and Software Engineering</h3>
-                            <p class="entry-org">HTL Donaustadt</p>
-                            <p class="entry-detail">Diploma (SRDP | Matura)</p>
-                            <p>Diploma project: Gesture Glove - Gesture-based Human Machine Interface Device</p>
-                            <p>Gesture-based device input using TensorFlow Lite on edge hardware and Bluetooth LE, with an augmented-reality prototype.</p>
-                            <p class="honours">Distinguished graduation, June 2021, GPA 1.0 (equiv. 4.0 GPA).</p>
-                        </div>
-                    </li>
-                </ul>
-
-                <h3 class="group-title">Credentials</h3>
-                <ul class="entry-list">
-                    <li class="entry">
-                        <p class="entry-meta"><span>September 2025</span></p>
-                        <div class="entry-body">
-                            <h4 class="entry-title">Certified Engineer (Ing.) according to IngG 2017</h4>
-                            <p class="entry-org">Austrian Federal Economic Chamber</p>
-                        </div>
-                    </li>
-                    <li class="entry">
-                        <p class="entry-meta"><span>Selected training</span></p>
-                        <p class="entry-body">IBM DB2 V12 SQL Expert, Job Control Language Expert 2.4, Assembler Programming Expert, IBM z16 Technical Advisor, IBM Machine Learning Specialist Advanced; Microsoft PL-900 and AI-900; Bloomberg BMC.</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="personal" class="section" aria-labelledby="personal-heading">
-            <div class="section-label">
-                <span class="section-index" aria-hidden="true">05</span>
-                <h2 id="personal-heading">Personal</h2>
-            </div>
-            <div class="section-body prose">
-                <p>Outside work, I enjoy developing side-projects in areas like AI and Algorithmic Trading. I also do security research, occasionally reporting vulnerabilities in open-source infrastructure through coordinated disclosure. I engage in volunteer work around topics I care about, regularly representing my university at Austria's largest annual education fair (BeSt Vienna).</p>
-                <p>I served as 1st Deputy National and EU Returning Officer for the 2024 election year, and I am a member of the IEEE, IT-LAW.AT, and the Foreign Policy and United Nations Association of Austria. I was also very happy to serve as an appointed member of the Federal Austrian National Union of Students' Special Projects (ÖH SoPro) committee for the 2025/26 period. Within ICANN, I am the secondary contact for the At-Large Structure of the Vienna Centre for Legal Informatics (WZRI, 2026 &ndash; present).</p>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <span class="cursor">dramadani.com</span>
-    </footer>
+<footer class="foot"><span class="cursor">dramadani.com</span></footer>
 
 </div>
-
 </body>
 </html>
