@@ -158,7 +158,7 @@ class SiteTests(unittest.TestCase):
         for name, page in self.pages.items():
             self.assertNotIn("forthcoming", page.raw.lower(), name)
             self.assertNotRegex(page.raw.lower(), r"on the side|nebenbei|off duty|episode|[.>] ?(accepted|presented|in production)\.", name)
-            self.assertNotIn("git-for-law", page.raw, name)
+            self.assertNotIn("git-for-law.org", page.raw, name)
             self.assertNotRegex(page.text, r"(October|Oktober) 2026", name)
             self.assertNotRegex(page.text, r"(?i)summer term|Software Engineering and Architecture|key strategic projects|tools for structuring", name)
 
@@ -171,6 +171,10 @@ class SiteTests(unittest.TestCase):
         self.assert_has("theses.html", *STUDENTS)
         self.assertIn('content="noindex"', self.pages["theses.html"].raw)
         self.assertNotIn("theses", (ROOT / "robots.txt").read_text())
+
+    def test_git_for_law_link_is_present(self):
+        links = [(href, " ".join(text.split()).rstrip(".")) for href, text in self.pages["index.html"].links]
+        self.assertIn(("https://git-for-law.at", "git-for-law.at"), links)
 
     def test_text_colours_meet_aa(self):
         root = dict(re.findall(r"--([\w-]+): (#[0-9a-f]{6});", self.css.split("@media")[0]))
